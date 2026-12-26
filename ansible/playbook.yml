@@ -1,0 +1,22 @@
+---
+- name: Configure Tech Fest Web Servers
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Update apt cache and install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Deploy Tech Fest webpage with server hostname
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+
+    - name: Start and enable Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes
